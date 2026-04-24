@@ -1,0 +1,61 @@
+name: MathPenguin
+options:
+  bundleIdPrefix: com.helge
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "1,2"
+
+targets:
+  MathPenguin:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: MathPenguin
+        excludes:
+          - "**/*.yml"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.helge.mathpenguin
+        DEVELOPMENT_TEAM: ""
+    info:
+      path: MathPenguin/Info.plist
+      properties:
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIRequiresFullScreen: true
+
+  MathPenguinTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: MathPenguinTests
+    dependencies:
+      - target: MathPenguin
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.helge.mathpenguin.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+  MathPenguinUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: MathPenguinUITests
+    dependencies:
+      - target: MathPenguin
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.helge.mathpenguin.uitests
+        GENERATE_INFOPLIST_FILE: YES
